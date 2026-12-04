@@ -9,7 +9,7 @@ Wired **Android Auto** and wired **Apple CarPlay** on the original BMW **NBT** h
 
 One ENET cable, one root password, one `.cmd`. Everything else is automatic: preflight checks, head unit discovery, payload write, byte-for-byte read-back verification, audio layer finalisation, iDrive restart. 3–6 minutes end to end.
 
-This repository contains the **wrapper layer only**: the one-click pipeline, the Chinese UI localisation, and the audio-layer finalisation / activation client. The installer and payload themselves live upstream — see below.
+This repository contains the **wrapper layer only**: the one-click pipeline, the Chinese UI localisation, and the audio-layer finalisation. The installer and payload themselves live upstream — see below.
 
 ---
 
@@ -23,7 +23,7 @@ This repository adds the three things upstream does not have:
 | --- | --- | --- |
 | One-click pipeline | `NBT-AA-Deploy.ps1`, `一键刷NBT.cmd` | Upstream needs a Python install, a venv and hand-typed arguments; here you double-click, and nothing is written to the car until all checks pass |
 | Chinese UI | `assets/nbt_aa_zh.py` | Upstream ships EN/DE/FR/ES/IT/PT/RU only — a Chinese-language car stays English after install |
-| Audio layer + activation | `assets/a2i_post.py`, `assets/a2i_activate.py`, `激活码激活.cmd` | CarPlay / AA audio bypasses Bluetooth and goes straight into the amplifier, ~150 ms voice latency |
+| Audio layer | `assets/a2i_post.py` | CarPlay / AA audio bypasses Bluetooth and goes straight into the amplifier, ~150 ms voice latency |
 
 **The upstream installer and payload are licensed under PolyForm Noncommercial 1.0.0 (no commercial use), so this repository neither contains nor redistributes those binaries.** They are fetched at runtime from the upstream official release, or supplied locally via `-PackageZip`. See [NOTICE.md](NOTICE.md).
 
@@ -109,20 +109,21 @@ This build does **not** stream music over Bluetooth. The audio layer writes CarP
 - **iPhone** — plug in the cable, keep it unlocked, tap Trust. First connection takes 2–3 minutes; audio comes over USB immediately.
 - **Android** — plug in USB first, then connect Bluetooth (reversed order means no sound).
 
-The audio layer is licensed per head unit via a signed `a2i.license` (HMAC-SHA256). The signing key is not in this repository and not in the customer package. After install the window prints:
+**The audio layer is free and makes sound the moment it is installed.** No head-unit binding, no activation code, no online check — swapping cars, swapping head units or reflashing never requires re-authorisation.
+
+After install the tool self-tests whether music actually comes out and prints:
 
 ```
-Unit ID: 001CD721DB3E (source: head unit ...)
-License: ok
+Result: OK (48.0 kHz stable output, no dropped blocks)
 ```
 
-If it prints `audio layer unlicensed` the picture works and the sound is muted: send the 12-hex unit ID to your provider, get a 20-hex activation code, run `激活码激活.cmd` and paste it. **No reflash required.**
+If the picture works but there is no sound, check these three:
 
-> Classic failure mode: a VPN or virtual NIC answers ARP for the whole `169.254` range and the tool used to pick up a bogus gateway MAC, so codes never matched. This version only trusts ARP from the NIC the cable is plugged into. You can also pass the ID by hand:
->
-> ```cmd
-> 激活码激活.cmd 169.254.199.99 <code> 001CD721DB3E
-> ```
+- The iPhone uses a **data cable**, not a charge-only one, is unlocked, and Trust was tapped
+- Android: plug in **USB first, then Bluetooth** — reversed order means silence
+- A leftover `a2i.license` file on the head unit is harmless and can be ignored
+
+The audio-layer binaries are not in this repository; they ship as release assets, since binaries update too often to belong in version control.
 
 Full design write-up (chain topology, why the layer is injected into `/bin/sleep`, FIFO on a RAM disk, pace control, `stat:` metrics): [docs/音频层原理.md](docs/音频层原理.md) *(Chinese)*.
 
@@ -159,9 +160,9 @@ Keep the iPhone unlocked and tap Trust; the first connection takes 2–3 minutes
 
 ## Contact
 
-Commercial installation, audio-layer activation codes and custom work: **[www.minijcw.cn](https://www.minijcw.cn)**
+Installation service, programs for other chassis and custom work: **[www.minijcw.cn](https://www.minijcw.cn)**
 
-Technical issues go to the issue tracker; activation codes and quotes are not handled there.
+Technical issues go to the issue tracker — please attach head-unit type, I-Step and `_work\logs`.
 
 ## Credits
 

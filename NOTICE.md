@@ -39,7 +39,7 @@ https://github.com/Sq00ky/Supra-iDrive6-Android-Auto
 
 ## 4. 本仓库自有部分
 
-`NBT-AA-Deploy.ps1`、`一键刷NBT.cmd`、`激活码激活.cmd`、`assets/nbt_aa_zh.py`、`assets/a2i_post.py`、`assets/a2i_activate.py`、`assets/nbt_aa_driver.py`、`assets/nbt_aa_find.py`、文档与汉化补丁：
+`NBT-AA-Deploy.ps1`、`一键刷NBT.cmd`、`assets/nbt_aa_zh.py`、`assets/a2i_post.py`、`assets/nbt_aa_driver.py`、`assets/nbt_aa_find.py`、文档与汉化补丁：
 
 - 授权：**GPL-3.0-only**（见 [LICENSE](LICENSE)），与上游保持一致以便组合分发。
 
