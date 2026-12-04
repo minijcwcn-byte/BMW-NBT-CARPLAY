@@ -1,0 +1,21 @@
+# 更新记录
+
+## v1.0.0 — 2026-12-04
+
+首次开源发布（封装层）。
+
+**新增**
+
+- `NBT-AA-Deploy.ps1`：一键装机流程，自检不通过即中止，车机零写入；支持 `auto/flash/status/perf/find/logs/uninstall/reboot/net/gui/credits` 十一类动作。
+- `一键刷NBT.cmd`：双击入口，自动挑 `pwsh` 或系统自带 PowerShell 5.1。
+- `assets/nbt_aa_driver.py`：把上游安装器当模块调用，不复制其落盘逻辑（`.tmp` → 回读 → 逐字节比对 → 改名）；用退出码区分密码错、连不上、非原厂 NBT、包损坏。
+- `assets/nbt_aa_zh.py`：汉化补丁，改 `NbtAndroidAuto_ALL_Texts.zip` 与 `NbtAndroidAuto.xml`，并同步 `manifest.json` 的 size/sha256。
+- `assets/a2i_post.py`：音频层收尾（`iap.off`、清残留播放器、重启服务、读 `stat:` 指标给结论）。
+- `assets/a2i_activate.py` + `激活码激活.cmd`：按车机编号写 20 位激活码，不用重刷。
+- 车机编号取值优先级：命令行 `--id` → 车机自报（授权文件 / 运行日志 / 网卡）→ 插网线那块网卡的 ARP，规避 VPN 假网关的假 MAC。
+
+**安全整理**
+
+- 移除脚本内硬编码的 root 密码，改为参数 / `A2I_PASSWORD` 环境变量 / 交互输入，三选一，均不落盘。
+- 文档与示例中的真实公网映射地址替换为占位地址 `203.0.113.10:4022`。
+- 不含任何私钥、授权文件、BMW 原厂固件与上游二进制。

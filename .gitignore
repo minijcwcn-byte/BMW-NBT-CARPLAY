@@ -1,0 +1,28 @@
+# ---- 运行期产物 ----
+_work/
+__pycache__/
+*.pyc
+*.pyo
+
+# ---- 二进制与安装包：一律走 Release，不进 git 历史 ----
+offline/
+*.zip
+*.7z
+*.rar
+*.bin
+*.so
+*.dll
+*.pyd
+*.exe
+
+# ---- 私钥与授权文件：绝不入库 ----
+_private/
+*.key
+*.license
+a2i.license
+a2i.key
+
+# ---- 系统垃圾 ----
+.DS_Store
+Thumbs.db
+desktop.ini
