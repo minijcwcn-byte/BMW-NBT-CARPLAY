@@ -1,0 +1,21 @@
+# 默认文本处理
+* text=auto
+
+# Windows 脚本必须是 CRLF，否则 cmd.exe 解析 .cmd 会出问题
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+*.txt   text eol=crlf
+*.md    text eol=lf
+*.yml   text eol=lf
+*.py    text eol=lf
+
+# 二进制
+*.so    binary
+*.bin   binary
+*.pyd   binary
+*.exe   binary
+*.zip   binary
+
+# 语言统计：文档不计入代码量
+*.md    linguist-documentation
+docs/*  linguist-documentation
