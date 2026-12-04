@@ -129,6 +129,21 @@
 
 音频层二进制不在本仓库，随 Release 附件发布，原因是二进制更新频繁、不适合进版本库。
 
+直接下载：[**v1.2.0 — 音频层二进制（免激活）**](https://github.com/minijcwcn-byte/BMW-NBT-CARPLAY/releases/tag/v1.2.0)
+
+| 文件 | 大小 | SHA256 |
+| --- | --- | --- |
+| [`a2i_usb.so`](https://github.com/minijcwcn-byte/BMW-NBT-CARPLAY/releases/download/v1.2.0/a2i_usb.so) | 17208 B | `8625da263b9b35064a38a3c84e649ab6c15d777d7b6892e0fb65a616035c90da` |
+| [`a2i_usb.conf`](https://github.com/minijcwcn-byte/BMW-NBT-CARPLAY/releases/download/v1.2.0/a2i_usb.conf) | 101 B | `c4ea1b8b14daca74219af5654171bac2aa1d8eb5c934c3722c6e1eabc1840d6e` |
+
+放进主机 `/fs/ram3/nbt-aa-native/` 即可。不需要激活码，不绑定车机编号，运行时不读取 `a2i.license`，不联网。
+
+下载后建议核对：
+
+```bash
+echo "8625da263b9b35064a38a3c84e649ab6c15d777d7b6892e0fb65a616035c90da  a2i_usb.so" | sha256sum -c
+```
+
 ---
 
 ## 六、常见问题
