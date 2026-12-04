@@ -1,6 +1,6 @@
 # NOTICE — 第三方版权与授权
 
-本仓库（`nbt-aa-carplay-cn`）是 [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto) 的**中文一键封装层**，不包含、不再分发上游的安装器与 payload 二进制。上游项目自身的授权结构如下，使用、修改、分发前请逐条确认。
+本仓库（`BMW-NBT-CARPLAY`）是 [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto) 的**中文一键封装层**，不包含、不再分发上游的安装器与 payload 二进制。上游项目自身的授权结构如下，使用、修改、分发前请逐条确认。
 
 ## 1. 上游自有代码
 
