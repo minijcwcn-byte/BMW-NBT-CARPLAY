@@ -5,7 +5,7 @@
 [![PowerShell 5.1+](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](#requirements)
 [![Docs](https://img.shields.io/badge/Docs-%E4%B8%AD%E6%96%87%20%7C%20English-lightgrey.svg)](README.md)
 
-Wired **Android Auto** and wired **Apple CarPlay** on the original BMW **NBT** head unit (QNX 6.5 / x86, 2013–2016), installed from a single double-click on Windows.
+Wired **Android Auto** and wired **Apple CarPlay** on the original BMW **NBT** head unit (**F-chassis**, QNX 6.5 / x86, 2012–2016), installed from a single double-click on Windows.
 
 One ENET cable, one root password, one `.cmd`. Everything else is automatic: preflight checks, head unit discovery, payload write, byte-for-byte read-back verification, audio layer finalisation, iDrive restart. 3–6 minutes end to end.
 
@@ -35,13 +35,16 @@ This repository contains no BMW firmware, no keys and no copyrighted BMW files.
 
 | Item | Requirement |
 | --- | --- |
-| Head unit | **Original NBT** (after CIC, before NBT Evo, 2013–2016) |
+| Head unit | **Original NBT** (F-chassis, after CIC, before NBT Evo, 2012–2016) |
 | Not supported | NBT Evo (different DSI library), CIC |
 | System | QNX 6.5 / x86 |
 | Prerequisite | **SSH root access** on the head unit and its root password (this tool does not enable SSH) |
 | Cable | ENET Ethernet cable (the unit usually answers on `169.254.199.99`) |
 | Phone | One phone, USB only — any Android device, or iPhone |
 | PC | Windows 10/11 with PowerShell 5.1 or 7 |
+
+**All F-chassis original NBT units work** — F18, F10, F11, F07, F20, F22, F25, F26, F30, F32, F35, F36, F15, F16 are all in scope.
+The deciding factor is **whether the head unit is an NBT**, not the chassis code: the same chassis may have been specced with NBT Evo or CIC, and those are not supported. The tool runs a model preflight before writing and stops without touching the car if it is not an NBT.
 
 > One cold boot accepts one phone family (Android **or** iPhone). Use "Reboot NBT" to switch. Wireless AA and wireless CarPlay are not supported.
 
@@ -153,6 +156,12 @@ Keep the iPhone unlocked and tap Trust; the first connection takes 2–3 minutes
 **Disclaimer.** This is a hobby and research project. Flashing a head unit carries risk; back up first and only proceed if you understand the pipeline. The authors accept no liability for damaged hardware, data loss, voided warranty or any other loss. BMW, iDrive, Android Auto and CarPlay are trademarks of their respective owners. This project is not affiliated with, endorsed by or connected to BMW AG, Google LLC, Apple Inc. or Harman.
 
 ---
+
+## Contact
+
+Commercial installation, audio-layer activation codes and custom work: **[www.minijcw.cn](https://www.minijcw.cn)**
+
+Technical issues go to the issue tracker; activation codes and quotes are not handled there.
 
 ## Credits
 

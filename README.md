@@ -1,13 +1,13 @@
 # NBT Android Auto / CarPlay 中文一键刷入
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
-[![Head unit: NBT only](https://img.shields.io/badge/%E9%80%82%E9%85%8D-%E5%8E%9F%E5%8E%82%20NBT%20%C2%B7%20%E9%9D%9E%20EVO%2FCIC-orange.svg)](#二适配范围)
+[![Head unit: NBT only](https://img.shields.io/badge/%E9%80%82%E9%85%8D-F%20%E5%BA%95%E7%9B%98%20NBT%20%C2%B7%20%E9%9D%9E%20EVO%2FCIC-orange.svg)](#二适配范围)
 [![PowerShell 5.1+](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](#二适配范围)
 [![Docs](https://img.shields.io/badge/Docs-%E4%B8%AD%E6%96%87%20%7C%20English-lightgrey.svg)](README.en.md)
 
 > English: [README.en.md](README.en.md)
 
-把原厂 BMW **NBT** 主机（QNX 6.5 / x86，2013–2016）的**有线 Android Auto 与有线 CarPlay** 装进车里的一键工具。
+把原厂 BMW **NBT** 主机（**F 底盘**，QNX 6.5 / x86，2012–2016）的**有线 Android Auto 与有线 CarPlay** 装进车里的一键工具。
 
 一根 ENET 网线、一个 root 密码、双击一个 `.cmd`，剩下的自检、探测车机、写包、回读校验、音频层收尾、重启全部自动完成，全程 3~6 分钟。
 
@@ -37,13 +37,16 @@
 
 | 项目 | 要求 |
 | --- | --- |
-| 主机 | **原厂 NBT**（CIC 之后、NBT Evo 之前，2013–2016） |
+| 主机 | **原厂 NBT**（F 底盘，CIC 之后、NBT Evo 之前，2012–2016） |
 | 不支持 | NBT Evo（DSI 库不同）、CIC |
 | 系统 | QNX 6.5 / x86 |
 | 前提 | 车机已开通 **SSH root 访问**并有 root 密码（本工具不负责开 SSH） |
 | 线材 | ENET 网线（车机通常应答 `169.254.199.99`） |
 | 手机 | USB 有线连接，一台；Android 任意机型 / iPhone |
 | 电脑 | Windows 10/11 + PowerShell 5.1 或 7 |
+
+**F 底盘的原厂 NBT 通用**——F18、F10、F11、F07、F20、F22、F25、F26、F30、F32、F35、F36、F15、F16 都在范围内。
+判定依据是**主机是不是 NBT**，不看底盘号：同一底盘也可能选装 NBT Evo 或 CIC，那种装不上。程序在写包前会自己做机型 preflight，不是 NBT 就直接停，不会动车机。
 
 > 一次冷启动只认一种手机（Android 或 iPhone），要换就点「重启 NBT」。无线 AA / 无线 CarPlay 都没有。
 
@@ -156,7 +159,13 @@ iPhone 要解锁状态插线并点「信任」，首次 2~3 分钟。热连接�
 
 ---
 
-## 八、致谢
+## 八、联系
+
+商业装机、音频层激活码与定制需求：**[www.minijcw.cn](https://www.minijcw.cn)**
+
+技术问题请走 issue；激活码与报价不在 issue 里处理。
+
+## 九、致谢
 
 - [JayJay3071/nbt-android-auto](https://github.com/JayJay3071/nbt-android-auto) — 安装器、payload、AA/CarPlay 主链路
 - [valinet](https://github.com/valinet) — `nbt_decoder`、`nbt_carplay`、`nbt_reset`

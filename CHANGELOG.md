@@ -9,6 +9,11 @@
 - `.github/ISSUE_TEMPLATE/bug_report.yml`：故障报障表单，强制填写主机类型、I-Step、车型年款、`_work\logs` 日志、音频层授权状态，其余为现象、复现步骤、已尝试项。
 - `.github/ISSUE_TEMPLATE/config.yml`：把底层问题导向上游 issue、使用讨论导向 Discussions、授权与商业需求导向官网。
 
+**修订**
+
+- 适配范围明确为 **F 底盘原厂 NBT**（F18/F10/F11/F07/F20/F22/F25/F26/F30/F32/F35/F36/F15/F16），并说明判定依据是主机类型而非底盘号。
+- 官网地址统一为 `www.minijcw.cn`，中英 README 增加「联系」段落。
+
 ## v1.0.1 — 2026-12-04
 
 **新增**

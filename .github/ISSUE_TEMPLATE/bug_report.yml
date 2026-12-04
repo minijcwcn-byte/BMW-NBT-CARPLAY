@@ -16,7 +16,7 @@ body:
       label: 主机类型
       description: 本工具只支持原厂 NBT。若是 EVO / CIC，装不上是正常的
       options:
-        - 原厂 NBT（2013–2016）
+        - 原厂 NBT（F 底盘，2012–2016）
         - NBT Evo
         - CIC
         - 不确定
