@@ -1,0 +1,124 @@
+name: 装机故障 / Bug
+description: 装不上、找不到菜单、画面有但没声音、卡顿、CarPlay 连不上
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **不填主机型号 + I-Step + 日志的 issue 基本没法定位**，这三样是刷机排障的全部依据。
+
+        日志在 `_work\logs\run-*.log`，把这个文件拖进下面的输入框即可。
+
+  - type: dropdown
+    id: headunit
+    attributes:
+      label: 主机类型
+      description: 本工具只支持原厂 NBT。若是 EVO / CIC，装不上是正常的
+      options:
+        - 原厂 NBT（2013–2016）
+        - NBT Evo
+        - CIC
+        - 不确定
+    validations:
+      required: true
+
+  - type: input
+    id: istep
+    attributes:
+      label: 主机 I-Step / 集成等级
+      description: 在 iDrive 里或读车时都能看到，形如 F020-15-07-504。这条决定写入路径是否匹配
+      placeholder: F020-15-07-504
+    validations:
+      required: true
+
+  - type: input
+    id: car
+    attributes:
+      label: 车型与年款
+      placeholder: F18 528i 2014 / F07 530d 2015
+    validations:
+      required: true
+
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: 主要现象
+      options:
+        - 自检中止，窗口写了「原因：…」
+        - 提示登录失败 / 密码不对
+        - 找不到车机 / 连不上
+        - 装完菜单里没有 Android Auto / CarPlay
+        - 画面正常但没声音（音频层未授权）
+        - 有声音但卡顿 / 爆音 / 吞字
+        - CarPlay 插上没反应
+        - 装完 iDrive 变卡 / 死机 / 重启
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志（`_work\logs\run-*.log`）
+      description: 直接拖文件进来；至少贴出窗口里最后 30 行
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: license
+    attributes:
+      label: 音频层状态
+      description: 窗口里打印的「本机编号」和「授权状态」两行，没有声音的问题必须填
+      placeholder: 本机编号 001CD721DB3E（来源：车机…） / 授权状态 ok
+
+  - type: input
+    id: phone
+    attributes:
+      label: 手机型号与系统版本
+      placeholder: iPhone 16 Pro Max iOS 18.3 / OnePlus 7 Pro Android 12
+
+  - type: dropdown
+    id: transport
+    attributes:
+      label: 连接方式
+      options:
+        - ENET 直连（169.254.x.x）
+        - 公网映射 / FRP 隧道
+        - 不确定
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从双击 .cmd 开始，逐条写你做了什么、看到了什么
+      placeholder: |
+        1. 插 ENET，钥匙 ON
+        2. 双击 一键刷NBT.cmd，地址回车
+        3. 输密码后到「机型 preflight」这一步停下，报 xxx
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: 已经试过的
+      options:
+        - label: 换过网线 / 换过 USB 线
+        - label: 钥匙重新 ON、iDrive 重启过
+        - label: 跑过 -Action status / -Action net
+        - label: 关掉过 VPN / 虚拟网卡
+        - label: 用 -Check 单独验过环境
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我确认主机是原厂 NBT，不是 EVO / CIC
+          required: true
+        - label: 我附上了 `_work\logs` 里的日志
+          required: true
+        - label: 我知道刷机有风险，问题不一定出在工具本身
+          required: true

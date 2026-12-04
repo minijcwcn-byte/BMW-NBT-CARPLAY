@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 上游项目：底层问题（画面 / 解码 / USB 协议 / iDrive 控制）
+    url: https://github.com/JayJay3071/nbt-android-auto/issues
+    about: Android Auto / CarPlay 主链路是上游的东西，这类问题问上游作者更快
+  - name: 使用讨论与车型适配交流
+    url: https://github.com/minijcwcn-byte/BMW-NBT-CARPLAY/discussions
+    about: 装机经验、其他车型能不能用、非故障类提问
+  - name: 激活码 / 商业装机 / 定制
+    url: https://bmwone.com
+    about: 授权与商业合作走官网，不在 issue 里处理

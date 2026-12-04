@@ -1,5 +1,14 @@
 # 更新记录
 
+## v1.0.2 — 2026-12-04
+
+**新增**
+
+- `README.en.md`：完整英文版 README，方便海外用户与上游社区直接使用。
+- README 顶部加四个 badge：License、适配主机、PowerShell 版本、文档语言切换。
+- `.github/ISSUE_TEMPLATE/bug_report.yml`：故障报障表单，强制填写主机类型、I-Step、车型年款、`_work\logs` 日志、音频层授权状态，其余为现象、复现步骤、已尝试项。
+- `.github/ISSUE_TEMPLATE/config.yml`：把底层问题导向上游 issue、使用讨论导向 Discussions、授权与商业需求导向官网。
+
 ## v1.0.1 — 2026-12-04
 
 **新增**

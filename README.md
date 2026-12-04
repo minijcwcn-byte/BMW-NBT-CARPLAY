@@ -1,5 +1,12 @@
 # NBT Android Auto / CarPlay 中文一键刷入
 
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![Head unit: NBT only](https://img.shields.io/badge/%E9%80%82%E9%85%8D-%E5%8E%9F%E5%8E%82%20NBT%20%C2%B7%20%E9%9D%9E%20EVO%2FCIC-orange.svg)](#二适配范围)
+[![PowerShell 5.1+](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](#二适配范围)
+[![Docs](https://img.shields.io/badge/Docs-%E4%B8%AD%E6%96%87%20%7C%20English-lightgrey.svg)](README.en.md)
+
+> English: [README.en.md](README.en.md)
+
 把原厂 BMW **NBT** 主机（QNX 6.5 / x86，2013–2016）的**有线 Android Auto 与有线 CarPlay** 装进车里的一键工具。
 
 一根 ENET 网线、一个 root 密码、双击一个 `.cmd`，剩下的自检、探测车机、写包、回读校验、音频层收尾、重启全部自动完成，全程 3~6 分钟。
